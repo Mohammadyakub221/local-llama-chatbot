@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🤖 Local Llama Chatbot
+# 🤖 Local llama Chatbot
 
 **A privacy-first AI chatbot running entirely on your machine.**
 
@@ -48,7 +48,7 @@ Meta's Llama 3.2 model. **No data ever leaves your machine.**
 ## 🎥 Demo
 
 <!-- Replace with your own screenshot or GIF -->
-![Demo Screenshot](assets/screenshot.png)
+![Demo Screenshot](assets/demo.gif)
 
 ---
 
@@ -66,7 +66,7 @@ ollama pull llama3.2
 ```
 ---
 
-## Installation:
+## ⚙️ Installation
 
 ```bash
 # 1. Clone the repository
@@ -91,6 +91,131 @@ make setup   # creates venv + installs deps
 ```
 ---
 
-## Usage
+## 🚀 Usage
+```bash
+# Make sure Ollama is running
+ollama serve                    # in a separate terminal
+
+# Launch the app
+streamlit run app.py
+```
+The app opens at http://localhost:8501.
+
+---
+
+## Architecture
+
+### System Flow
 
 
+```mermaid
+flowchart TD
+
+    subgraph UI Layer
+        A[User]
+        B[Streamlit Frontend]
+    end
+
+    subgraph Application Layer
+        C[Chat Engine]
+        D[Session State Memory]
+        E[Config & UI Components]
+    end
+
+    subgraph Model Layer
+        F[Ollama Local Server]
+        G[Llama 3.2 Model]
+    end
+
+    A --> B
+    B --> C
+    C --> F
+    F --> G
+    G --> F
+    F --> C
+    C --> B
+    B --> D
+    C --> E
+```
+
+---
+## Configuration
+
+Edit `src/config.py` to change behaviour without touching app logic:
+```python
+MODEL_NAME      = "llama3.2"
+TEMPERATURE     = 0.7
+SYSTEM_PROMPT   = "You are a helpful assistant."
+```
+---
+
+## Running Tests
+```bash
+make test
+# or
+python -m pytest tests/ -v
+```
+---
+## 📁 Project Structure
+```text
+.
+├── app.py                  # Streamlit entry point
+├── src/
+│   ├── config.py           # Centralised settings
+│   ├── chat_engine.py      # LLM interaction logic
+│   └── ui_components.py    # UI helper functions
+├── tests/                  # Unit tests
+├── .streamlit/             # Streamlit theme config
+├── assets/                 # Screenshots & media
+├── Makefile                # Dev shortcuts
+├── requirements.txt        # Python dependencies
+└── README.md               # You are here
+```
+---
+## 🤝 Contributing
+
+Contributions are welcome! Please open an issue first to discuss what you would like to change.
+
+### Contribution Workflow
+
+1. Fork the repository
+2. Create your feature branch
+
+```bash
+git checkout -b feature/amazing-feature
+```
+
+3. Commit your changes
+
+```bash
+git commit -m "Add amazing feature"
+```
+
+4. Push to your branch
+
+```bash
+git push origin feature/amazing-feature
+```
+
+5. Open a Pull Request
+
+---
+
+Thank you for helping improve this project 🚀
+
+## 👤 Author
+
+**Mohammad Yakub**  
+GitHub: [@Mohammadyakub221](https://github.com/Mohammadyakub221)  
+
+Built to explore **local LLM deployment** and **privacy-preserving AI applications**.
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.  
+See the [LICENSE](LICENSE) file for details.
+<div align="center">
+  <sub>⭐ Star this repo if you found it useful!</sub>
+</div>
